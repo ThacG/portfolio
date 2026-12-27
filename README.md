@@ -1,18 +1,21 @@
-# Thac · Software developer
+# Thac · Portfolio V2
 
-An interactive portfolio of web, AI, desktop and game projects. Built with HTML, CSS and JavaScript. No build step, package downloads or client secrets.
+[Live website](https://thac.fyi) · [Résumé](https://thac.fyi/Thac-Resume.pdf) · [Renderer walkthrough](https://thac.fyi/projects/portfolio/)
 
-## Local preview
+Ten individually addressable case studies, five interactive wire surfaces and keyboard navigation. Press Ctrl+K or Cmd+K to open the command palette.
 
-Run `python -m http.server 8080 --directory dist` and visit http://localhost:8080.
+## Develop
 
-- `dist/index.html` contains navigation, background and contact details.
-- `dist/work.js` holds case studies, project filters and skills.
-- `dist/sculpture.js` projects 14,080 vertices onto Canvas 2D. Drag or use arrow keys, change the surface and pause motion. The renderer respects reduced motion and stops off screen.
-- `dist/style.css` defines the desktop and mobile layouts.
+With Node 22 or later, run `node src/build.mjs`, `node --test test.mjs` and `python -m http.server 8080 --directory dist`. Open http://localhost:8080. Static previews use GitHub links and email fallback. Tests use mock network responses.
 
-## Deployment
+- Edit project descriptions in `src/data.mjs`, case study content in `src/notes.mjs` and the shared template in `src/home.html`.
+- The builder generates `dist/index.html`, project pages, robots.txt and the sitemap. Other assets in dist are hand-authored or supplied media.
+- `dist/sculpture.js` projects 14,080 vertices using Canvas 2D. Motion pauses off screen and honours reduced motion.
+- `dist/demos.js` contains interactive examples. The prepared audio transcript is for playback. Transcription itself runs in the separate Windows application.
 
-Serve `dist` as static files from the main branch. For Netlify the publish directory is set in netlify.toml. For Cloudflare Pages use `exit 0` as the build command and `dist` for output.
+## Production
 
-Configure the contact alias with the mail provider before launch. Keep the destination address out of version control.
+Netlify builds from main. Configure RESEND_API_KEY and TURNSTILE_SECRET as secret values in the production environment. Use a sending-only key restricted to the portfolio domain. Keep all private values outside the repository.
+
+The contact endpoint accepts same-origin POST requests and checks a Turnstile token server-side. It uses a fixed destination and offers an optional fixed-text receipt. GitHub activity is limited to selected public repositories and cached. Incoming mail forwarding is managed separately in Cloudflare.
+

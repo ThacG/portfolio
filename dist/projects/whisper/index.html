@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Whisper Desktop — Thac</title>
+<meta name="description" content="A Windows app that transcribes a queue of videos locally, even without an internet connection."><link rel="canonical" href="https://thac.fyi/projects/whisper/"><meta property="og:type" content="website"><meta property="og:url" content="https://thac.fyi/projects/whisper/"><meta property="og:title" content="Whisper Desktop — Thac"><meta property="og:description" content="A Windows app that transcribes a queue of videos locally, even without an internet connection."><meta property="og:image" content="https://thac.fyi/media/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#090c0e">
+<link rel="icon" href="/mark.svg">
+<script src="/theme.js"></script><link rel="stylesheet" href="/style.css">
+<script defer src="/demos.js"></script>
+<script defer src="/work.js"></script>
+<link rel="stylesheet" href="/v2.css"><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"088549bd265b47fcb2315bb48d3a76d0"}'></script></head>
+<body id="top">
+<a class="skip" href="#case">Skip to case study</a>
+<svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v18m-8-8 8 8 8-8"/></symbol>
+</svg>
+<header class="wrap"><a href="/#top" class="brand"><img alt="" src="/mark.svg" width="34">Thac</a>
+<nav id="links"><a href="/#work">Work</a><a href="/#skills">Skills</a><a href="/#about">About</a></nav>
+<div class="tools"><button id="search" title="Search and commands (Ctrl + K)" aria-label="Search and commands"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><kbd>Ctrl K</kbd></button><button id="theme" aria-label="Switch theme" title="Switch theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg></button></div><a class="btn top" href="/#contact">Get in touch <svg><use href="#out"/></svg></a>
+<button id="menu" aria-controls="links" aria-expanded="false" aria-label="Menu"><i></i><i></i></button></header>
+<main class="wrap study"><a class="back" href="/#work">← All projects</a><section id="case"><div class="status mono">Desktop development · Final-year project rebuild</div><h1>Whisper Desktop</h1><p class="lead">A Windows app that transcribes a queue of videos locally, even without an internet connection.</p><div class="tags"><span class="tag">Python</span><span class="tag">Whisper</span><span class="tag">PyTorch</span><span class="tag">FFmpeg</span></div><div class="actions"><a class="btn primary" href="#demo">Try demo ↓</a><a class="btn" href="https://github.com/ThacG/Whisper-Project">Source ↗</a></div></section><section id="demo" class="demo" data-id="whisper"><div class="mono">Grade A · 3 months</div><h2>Listen and follow the transcript</h2><div class="sandbox"></div></section><section class="section split"><h2>Five model sizes, one queue<span>.</span></h2><div><h3>The challenge</h3><p>Transcribing several recordings by hand meant repeating the same steps for every file. Sending the videos to a remote service would also mean uploading the footage.</p><h3>My contribution</h3><p>I connected a Tkinter interface to FFmpeg and Whisper. Users choose a model, queue files and get a text transcript for each video. The portable Windows build bundles the base model so the first run can work offline on a CPU.</p><h3>Design decision</h3><p>Bundling the base model makes the download larger. In return, a Windows user can transcribe their first video offline without installing Python.</p></div></section><section id="flow" class="section"><h2>How it works<span>.</span></h2><div class="flow"><button aria-pressed="true" data-note="Tkinter collects local files and the selected model."><small>01</small>Video queue</button><button aria-pressed="false" data-note="Each video is decoded to audio before transcription."><small>02</small>FFmpeg</button><button aria-pressed="false" data-note="The model detects the language and produces a text file per video."><small>03</small>Whisper</button></div><p id="explain" aria-live="polite">Tkinter collects local files and the selected model.</p><details><summary>View code from this interactive demo</summary><pre><code>audio.ontimeupdate=()=>{
+  const t=audio.currentTime;
+  const active=cues.findLastIndex(([start])=>start&lt;=t);
+  lines.forEach((line,i)=>line.classList.toggle('spoken',i===active));
+  bars.forEach((bar,i)=>bar.classList.toggle('spoken',i/bars.length&lt;t/audio.duration));
+ };</code></pre></details></section><a class="row" href="/projects/vlca/"><h3>Next · VLCA</h3><svg aria-hidden="true"><use href="#out"/></svg></a></main>
+<footer class="wrap"><span class="mono">© Thac · V2</span><span class="mono">Singapore · <time></time></span><button class="terminal">›_ Terminal</button><a href="https://github.com/ThacG">GitHub ↗</a><a href="/#top">Back to top ↑</a></footer>
+<dialog id="palette" aria-label="Commands and terminal"><div class="bar"><label for="query">›_</label><input id="query" autocomplete="off" spellcheck="false" placeholder="Search or type a command"><button class="close" aria-label="Close commands">×</button></div><output id="reply"></output><div id="options"><button data-cmd="whoami">whoami</button><button data-cmd="projects">projects</button><button data-cmd="skills">skills</button><button data-cmd="contact">contact</button><button data-cmd="theme">theme</button><a href="/projects/portfolio/">Behind the scenes</a><a href="/Thac-Resume.pdf" download>Download résumé</a><a href="/projects/doubleg/">DoubleG Studio</a><a href="/projects/whisper/">Whisper Desktop</a><a href="/projects/vlca/">VLCA</a><a href="/projects/ai-studio/">DoubleG AI Studio</a><a href="/projects/contracts/">You Asked For This!</a><a href="/projects/ricochet/">Anime Ricochet RNG</a><a href="/projects/chickens/">Raise Chickens</a><a href="/projects/yuki/">Yuki Desktop</a><a href="/projects/combat/">Sword combat sandbox</a><a href="/projects/portfolio/">Thac.fyi</a></div></dialog>
+</body></html>

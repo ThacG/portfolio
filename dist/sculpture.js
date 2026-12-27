@@ -1,4 +1,5 @@
-// Build three closed surfaces. Each vertex shares a grid index across shapes.
+(()=>{
+// Build five closed surfaces. Each vertex shares a grid index across shapes.
 const canvas = document.querySelector('#shape');
 const ctx = canvas.getContext('2d');
 const motion = document.querySelector('#motion');
@@ -9,6 +10,14 @@ function centre(t) {
   return [sin(t)+2*sin(2*t), cos(t)-2*cos(2*t), -1.32*sin(3*t)];
 }
 function vertex(t,v,k) {
+  if(k===3){
+    const radius=2.18+.8*cos(v+4*t);
+    return [radius*cos(t),radius*sin(t),.87*sin(v+4*t)+.85*cos(2*t)];
+  }
+  if(k===4){
+    const r=1.5+.96*cos(v), a=t*2;
+    return [r*cos(a)+.65*cos(t),r*sin(a)+.65*sin(t),1.28*sin(t)+sin(v)];
+  }
   if(k===1) {
     const r=2.78+.29*cos(6*t+3*v);
     return [r*cos(t)*sin(v),r*sin(t)*sin(v),r*cos(v)];
@@ -24,7 +33,7 @@ function vertex(t,v,k) {
   const u=.86*cos(v), w=.86*sin(v);
   return [x-b*u/h-a*c*w/(h*l),y+a*u/h-b*c*w/(h*l),z+w*h/l];
 }
-const surfaces=[0,1,2].map(k=>Array.from({length:count},(_,i)=>
+const surfaces=[0,1,2,3,4].map(k=>Array.from({length:count},(_,i)=>
   vertex(Math.floor(i/cols)*tau/rows,i%cols*tau/cols,k)));
 const points=surfaces[0].map(p=>p.slice());
 const dust=Array.from({length:470},()=>[Math.random(),Math.random(),Math.random()]);
@@ -54,7 +63,8 @@ function draw(){
     Y[i]=height*.46+(x*g+y*f)*size;
   }
   if(blending) blending--;
-  ctx.globalCompositeOperation='lighter';
+  const light=document.documentElement.dataset.theme==='light';
+  ctx.globalCompositeOperation=light?'multiply':'lighter';
   ctx.globalAlpha=1;
   // Batch longitudinal and transverse wires by depth.
   const paths=Array.from({length:16},()=>new Path2D());
@@ -70,10 +80,10 @@ function draw(){
   paths.forEach((path,i)=>{
     const t=(i%8)/7;
     ctx.lineWidth=(i<8?.88:.58)*Math.min(1.25,scale/55+.22);
-    ctx.strokeStyle='rgba('+Math.floor(22+86*t)+',255,'+Math.floor(202+20*t)+','+((.065+.56*t*t)*(i<8?1:.56))+')';
+    ctx.strokeStyle=light?'rgba(0,110,89,'+(.08+.49*t*t)+')':'rgba('+Math.floor(22+86*t)+',255,'+Math.floor(202+20*t)+','+((.065+.56*t*t)*(i<8?1:.56))+')';
     ctx.stroke(path);
   });
-  ctx.fillStyle='#acfde8';
+  ctx.fillStyle=light?'#087c65':'#acfde8';
   for(let i=0;i<count;i+=7){
     const d=.95+.17*Z[i];
     ctx.globalAlpha=Math.min(1,d*d*.48);
@@ -123,8 +133,11 @@ function sync(){
 motion.onclick=()=>{paused=!paused;sync()};
 reduced.onchange=()=>{paused=reduced.matches;sync()};
 document.querySelector('#change').onclick=()=>{
-  current=(current+1)%3;
-  document.querySelector('#form').textContent=['Knot','Bloom','Wave'][current];
+  current=(current+1)%surfaces.length;
+  document.querySelector('#form').textContent=['Knot','Bloom','Wave','Orbit','Shell'][current];
   blending=reduced.matches?1:32;schedule();
 };
 sync();
+
+window.addEventListener("themechange",schedule);
+})();

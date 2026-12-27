@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DoubleG Studio — Thac</title>
+<meta name="description" content="A game studio website where members can play mini-games and staff can manage Discord bots."><link rel="canonical" href="https://thac.fyi/projects/doubleg/"><meta property="og:type" content="website"><meta property="og:url" content="https://thac.fyi/projects/doubleg/"><meta property="og:title" content="DoubleG Studio — Thac"><meta property="og:description" content="A game studio website where members can play mini-games and staff can manage Discord bots."><meta property="og:image" content="https://thac.fyi/media/studio-v2.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#090c0e">
+<link rel="icon" href="/mark.svg">
+<script src="/theme.js"></script><link rel="stylesheet" href="/style.css">
+<script defer src="/demos.js"></script>
+<script defer src="/work.js"></script>
+<link rel="stylesheet" href="/v2.css"><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"088549bd265b47fcb2315bb48d3a76d0"}'></script></head>
+<body id="top">
+<a class="skip" href="#case">Skip to case study</a>
+<svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v18m-8-8 8 8 8-8"/></symbol>
+</svg>
+<header class="wrap"><a href="/#top" class="brand"><img alt="" src="/mark.svg" width="34">Thac</a>
+<nav id="links"><a href="/#work">Work</a><a href="/#skills">Skills</a><a href="/#about">About</a></nav>
+<div class="tools"><button id="search" title="Search and commands (Ctrl + K)" aria-label="Search and commands"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><kbd>Ctrl K</kbd></button><button id="theme" aria-label="Switch theme" title="Switch theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg></button></div><a class="btn top" href="/#contact">Get in touch <svg><use href="#out"/></svg></a>
+<button id="menu" aria-controls="links" aria-expanded="false" aria-label="Menu"><i></i><i></i></button></header>
+<main class="wrap study"><a class="back" href="/#work">← All projects</a><section id="case"><div class="status mono">Co-founder · Web development</div><h1>DoubleG Studio</h1><p class="lead">A game studio website where members can play mini-games and staff can manage Discord bots.</p><div class="tags"><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Supabase</span><span class="tag">Netlify</span></div><div class="actions"><a class="btn primary" href="#demo">Try demo ↓</a><a class="btn" href="https://doubleg.cc">Live site ↗</a><a class="btn" href="https://github.com/ThacG/DoubleG-Website">Source ↗</a></div></section><section id="demo" class="demo" data-id="doubleg"><div class="mono">Live website</div><h2>Open a page preview</h2><div class="sandbox"></div></section><section class="section split"><h2>Guest play, verified rewards<span>.</span></h2><div><h3>The challenge</h3><p>A visitor should be able to try a game straight away. Changing server settings or claiming rewards needs a verified identity.</p><h3>My contribution</h3><p>I built a React site with a guest arcade and a Supabase sign-in flow. The dashboard connects Discord accounts to server roles. A Netlify function handles privileged requests, keeping bot credentials out of the browser.</p><h3>Design decision</h3><p>Keeping game input local makes the arcade responsive. Rewards and staff actions cross a server boundary because a browser can be modified.</p></div></section><section id="flow" class="section"><h2>How it works<span>.</span></h2><div class="flow"><button aria-pressed="true" data-note="Visitors can start a game without linking an account."><small>01</small>React arcade</button><button aria-pressed="false" data-note="Discord identity links a player to their account."><small>02</small>Supabase Auth</button><button aria-pressed="false" data-note="Server-side checks decide which dashboard actions the member can perform."><small>03</small>Netlify function</button></div><p id="explain" aria-live="polite">Visitors can start a game without linking an account.</p><details><summary>View code from this interactive demo</summary><pre><code>function preview(mode){
+  frame.classList.toggle('phone',mode===1);
+  frame.innerHTML=mode===0
+   ? '&lt;img src="/media/studio-v2.jpg" alt="DoubleG Studio homepage">'
+   : '&lt;iframe title="Live DoubleG studio website" src="https://doubleg.cc" loading="lazy" sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer">&lt;/iframe>';
+ }</code></pre></details></section><a class="row" href="/projects/whisper/"><h3>Next · Whisper Desktop</h3><svg aria-hidden="true"><use href="#out"/></svg></a></main>
+<footer class="wrap"><span class="mono">© Thac · V2</span><span class="mono">Singapore · <time></time></span><button class="terminal">›_ Terminal</button><a href="https://github.com/ThacG">GitHub ↗</a><a href="/#top">Back to top ↑</a></footer>
+<dialog id="palette" aria-label="Commands and terminal"><div class="bar"><label for="query">›_</label><input id="query" autocomplete="off" spellcheck="false" placeholder="Search or type a command"><button class="close" aria-label="Close commands">×</button></div><output id="reply"></output><div id="options"><button data-cmd="whoami">whoami</button><button data-cmd="projects">projects</button><button data-cmd="skills">skills</button><button data-cmd="contact">contact</button><button data-cmd="theme">theme</button><a href="/projects/portfolio/">Behind the scenes</a><a href="/Thac-Resume.pdf" download>Download résumé</a><a href="/projects/doubleg/">DoubleG Studio</a><a href="/projects/whisper/">Whisper Desktop</a><a href="/projects/vlca/">VLCA</a><a href="/projects/ai-studio/">DoubleG AI Studio</a><a href="/projects/contracts/">You Asked For This!</a><a href="/projects/ricochet/">Anime Ricochet RNG</a><a href="/projects/chickens/">Raise Chickens</a><a href="/projects/yuki/">Yuki Desktop</a><a href="/projects/combat/">Sword combat sandbox</a><a href="/projects/portfolio/">Thac.fyi</a></div></dialog>
+</body></html>

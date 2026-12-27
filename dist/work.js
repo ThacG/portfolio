@@ -1,146 +1,152 @@
-// Public descriptions only. Omit private repository paths and credentials.
-const source = name => 'https://github.com/ThacG/'+name;
-const projects = [
-  {
-    title:'DoubleG Studio', type:'Web', role:'Co-founder · Web development',
-    summary:'A game studio website where members can play mini-games and staff can manage Discord bots.',
-    problem:'A visitor should be able to try a game straight away. Changing server settings or claiming rewards needs a verified identity.',
-    solution:'I built a React site with a guest arcade and a Supabase sign-in flow. The dashboard connects Discord accounts to server roles. A Netlify function handles privileged requests, keeping bot credentials out of the browser.',
-    tags:['React','JavaScript','Supabase','Netlify'],site:'https://doubleg.cc',code:source('DoubleG-Website')
-  },
-  {
-    title:'Whisper Desktop', type:'AI', role:'Desktop development · Final-year project rebuild',
-    summary:'A Windows app that transcribes a queue of videos locally, even without an internet connection.',
-    problem:'Transcribing several recordings by hand meant repeating the same steps for every file. Sending the videos to a remote service would also mean uploading the footage.',
-    solution:'I connected a Tkinter interface to FFmpeg and Whisper. Users choose a model, queue files and get a text transcript for each video. The portable Windows build bundles the base model so the first run can work offline on a CPU.',
-    tags:['Python','Whisper','PyTorch','FFmpeg'],code:source('Whisper-Project')
-  },
-  {
-    title:'VLCA',type:'Web',role:'Tournament organiser · Web development',
-    summary:'A shared pick-and-ban board for competitive Volleyball Legends matches.',
-    problem:'In a live draft, both teams need to know who acts next and which choices are still legal. Refreshing the page should never restart a match.',
-    solution:'I built the coin flip, pick, ban and swap flows in TypeScript and React. Supabase stores the match state so teams can recover their draft. Admin controls let organisers manage the session.',
-    tags:['TypeScript','React','Supabase','PostgreSQL'],site:'https://vlca.net'
-  },
-  {
-    title:'DoubleG AI Studio',type:'AI',role:'Co-founder · Discord automation',
-    summary:'Seven Discord bots that help a game studio handle support, moderation and development requests.',
-    problem:'A bug report can go to a development team. A private appeal needs a much smaller audience. Putting every request in one queue would expose sensitive conversations.',
-    solution:'I configured separate bot roles and built ticket flows around Discord permissions. Staff can claim cases, export transcripts and reopen discussions. Model routing helps manage AI costs, while founders retain approval over spending and merges.',
-    tags:['Python','discord.py','Railway','GitHub'],code:source('AI-Game-Studio')
-  },
-  {
-    title:'You Asked For This!',type:'Games',role:'DoubleG · Co-op prototype',
-    summary:'A timed supermarket rescue where one teammate can get the entire crew out.',
-    problem:'Players can reach the lift at different times. Individual clients could disagree about whether a team made it out before closing.',
-    solution:'The Roblox server owns the timer, proximity checks and final result. I separated round rules from the playable floor so they can be tested in Lua. The current prototype uses one supermarket layout with 16 round configurations.',
-    tags:['Luau','Rojo','Roblox Studio'],code:source('You-Asked-For-This')
-  },
-  {
-    title:'Anime Ricochet RNG',type:'Games',role:'Independent game · In development',
-    summary:'A roguelite about lining up ricochets and drafting upgrades between volleys.',
-    problem:'Short runs need room for experimentation, but players also want collecting fighters to matter across sessions.',
-    solution:'I separated the design into two loops. Inside an arena, players aim projectiles, draft upgrades and discover fusions. Between runs, the collection gives them a reason to try different combinations. Device testing and balancing are still in progress.',
-    tags:['Luau','Roblox Studio','Rojo']
-  },
-  {
-    title:'Raise Chickens',type:'Games',role:'Commission · Team collaboration',
-    summary:'Quest tracking and auction interaction design for a shared Roblox game.',
-    problem:'An auction needs a clear introduction for new players without slowing down players who already know how to bid.',
-    solution:'My contribution focused on the quest tracker and an auction flow with a first-visit introduction. The design uses item-specific starting prices and a variable close time. I worked within the team’s folder structure so changes could be reviewed separately.',
-    tags:['Roblox UI','Luau','Rojo']
-  },
-  {
-    title:'Yuki Desktop',type:'AI',role:'Personal experiment · AIRI configuration',
-    summary:'A desktop companion experiment combining local inference, voice and screen context.',
-    problem:'A conversational model can answer a question about text but needs extra context to discuss what is happening on screen.',
-    solution:'I configured AIRI Desktop with Qwen through Ollama and connected an ElevenLabs voice. I tested screen capture and character prompts to explore how much context the assistant needed. AIRI provides the desktop interface and avatar runtime.',
-    tags:['AIRI','Ollama','Qwen','ElevenLabs']
-  },
-  {
-    title:'Sword combat sandbox',type:'Games',role:'Gameplay prototype',
-    summary:'A practice arena for experimenting with directional movement and three sword styles.',
-    problem:'A fast dash is useful for closing distance, but unlimited dashes make timing attacks less important.',
-    solution:'I prototyped stamina costs, exhaustion, directional dashes and a soft camera lock. The sandbox lets players switch between katana, odachi and tanto. The Iai attack is the first damage test, with full duelling still to come.',
-    tags:['Luau','Roblox Studio']
-  },
-  {
-    title:'Thac.fyi',type:'Web',role:'Personal portfolio · Creative coding',
-    summary:'The interactive wire sculpture on this page, drawn from equations in the browser.',
-    problem:'How can a visitor turn a knot into a wave without downloading a 3D model or video?',
-    solution:'Each shape uses the same 14,080 points. JavaScript moves corresponding points into place, rotates the surface in three dimensions and projects it onto a canvas. Grouping lines by depth reduces drawing calls. Animation stops when the sculpture leaves the screen.',
-    tags:['JavaScript','Canvas 2D','CSS','HTML'],code:source('portfolio')
-  }
-];
-const skills=[
-  ['TypeScript & JavaScript','I build typed tournament flows, React dashboards and interactive graphics with HTML, CSS and Canvas.',2],
-  ['Python','I connect desktop interfaces to local models, process media with FFmpeg and automate Discord workflows with discord.py.',1],
-  ['SQL & PostgreSQL','I use Supabase for authentication, relational data and persistent application state across sessions.',0],
-  ['Lua & Luau','I build client interfaces, server-controlled game rules and testable modules with Roblox Studio and Rojo.',4],
-  ['Development workflow','I use Git and GitHub for version control, Vite for local web development, Netlify for websites and Railway for bots. I use ChatGPT and Codex to explore designs, generate code and troubleshoot implementations.',3]
-];
-const $=s=>document.querySelector(s);
-const arrow='<svg aria-hidden="true"><use href="#out"/></svg>';
-const tags=p=>'<div class="tags">'+p.tags.map(t=>'<span class="tag">'+t+'</span>').join('')+'</div>';
-const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
-function cover(i){
-  const colours=['#b29aff','#74eccc','#ff9864','#80baff'];
-  const art=[
-    '<g transform="translate(300 153) skewX(-12)" fill="none" stroke="#eee8ff" stroke-width="25" stroke-linecap="square">'+
-      repeat(2,j=>'<path transform="translate('+(j*122-61)+' 0)" d="M37-55H-12Q-52-55-52-12V12Q-52 55-12 55H43V4H10"/>')+'</g>',
-    repeat(90,j=>{
-      const x=j/89, h=4+Math.pow(Math.sin(x*Math.PI),2)*(30+60*Math.cos(x*19)**2+26*Math.sin(j*45));
-      return '<path stroke="#a2ffea" stroke-width="3.2" d="M'+(34+6*j)+' '+(154-h)+'v'+2*h+'"/>';
-    }),
-    '<g fill="none" stroke="#ffdbbd" stroke-width="3" transform="translate(300 154) rotate(-22)"><circle r="108"/>'+repeat(3,j=>'<g transform="rotate('+120*j+')"><path d="M0 0Q-22-64 42-99M0 0Q44-25 98-45M-3-35Q42-60 77-75"/></g>')+'</g>',
-    '<g transform="translate(300 154)">'+repeat(7,j=>'<g transform="rotate('+j*360/7+')"><ellipse rx="38" ry="78" cy="-46" fill="#4088ff12" stroke="#9dd5ff" stroke-width="1.6"/><circle cy="-124" r="6" fill="#d1eeff"/></g>')+'</g>'
-  ];
-  const c=colours[i];
-  return '<div class="cover" aria-hidden="true" style="--shade:'+c+'15"><svg viewBox="0 0 600 308"><defs><radialGradient id="light'+i+'"><stop stop-color="'+c+'" stop-opacity=".32"/><stop offset="1" stop-color="'+c+'" stop-opacity=".02"/></radialGradient></defs><rect width="600" height="308" fill="url(#light'+i+')"/>'+repeat(19,k=>'<path d="M0 '+k*18+'H600M'+k*34+' 0v308" stroke="'+c+'" opacity=".08"/>')+art[i]+'</svg></div>';
-}
-const modal=$('dialog');
-function show(i){
-  const p=projects[i];
-  $('article').innerHTML='<div class="mono">'+p.role+'</div><h2 id="title">'+p.title+'</h2><p>'+p.summary+'</p><h3>The challenge</h3><p>'+p.problem+'</p><h3>My approach</h3><p>'+p.solution+'</p>'+tags(p)+
-    '<div class="actions">'+(p.site?'<a class="btn primary" href="'+p.site+'">Visit site '+arrow+'</a>':'')+(p.code?'<a class="btn" href="'+p.code+'">View source '+arrow+'</a>':'')+'</div>';
-  modal.showModal();modal.scrollTop=0;
-}
-$('.close').onclick=()=>modal.close();
-modal.onclick=e=>{if(e.target===modal)modal.close()};
-function render(filter){
-  document.querySelectorAll('.filters button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===filter));
-  $('#projects').replaceChildren();$('#more').replaceChildren();
-  projects.forEach((p,i)=>{
-    if(filter!=='All'&&p.type!==filter)return;
-    const el=document.createElement('button');
-    el.className=i<4?'card':'row';
-    el.innerHTML=i<4?cover(i)+'<h3>'+p.title+arrow+'</h3><p>'+p.summary+'</p>'+tags(p):
-      '<h3>'+p.title+'</h3><span class="mono">'+p.type+'</span>'+arrow;
-    el.onclick=()=>show(i);
-    $(i<4?'#projects':'#more').append(el);
-  });
-}
-for(const type of ['All','Web','AI','Games']){
-  const b=document.createElement('button');b.textContent=type;b.onclick=()=>render(type);$('.filters').append(b);
-}
-render('All');
-for(const [name,desc,i] of skills){
-  const row=document.createElement('div');row.className='skill';
-  row.innerHTML='<h3>'+name+'</h3><div><p>'+desc+'</p><button>'+projects[i].title+' ↗</button></div>';
-  row.querySelector('button').onclick=()=>show(i);
-  $('#stack').append(row);
-}
+(()=>{
+const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+const theme=()=>{
+ const root=document.documentElement;
+ root.dataset.theme=root.dataset.theme==='light'?'dark':'light';
+ try{localStorage.setItem('thac-theme',root.dataset.theme)}catch{}
+ window.dispatchEvent(new Event('themechange'));
+};
+$('#theme').onclick=theme;
 function toggle(open){
-  $('#links').classList.toggle('open',open);$('#menu').setAttribute('aria-expanded',open);
+ $('#links').classList.toggle('open',open);
+ $('#menu').setAttribute('aria-expanded',open);
 }
 $('#menu').onclick=()=>toggle(!$('#links').classList.contains('open'));
 document.addEventListener('click',e=>{if(!e.target.closest('#menu'))toggle(false)});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')toggle(false)});
-$('#copy').onclick=async()=>{
-  try{await navigator.clipboard.writeText($('.email').textContent.trim());$('#copy').textContent='Copied ✓'}
-  catch{const r=document.createRange();r.selectNodeContents($('.email'));window.getSelection().removeAllRanges();window.getSelection().addRange(r);$('#copy').textContent='Selected'}
-  setTimeout(()=>$('#copy').textContent='Copy email',1800);
-};
 const clock=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Singapore',hour:'2-digit',minute:'2-digit'});
 function updateTime(){$('time').textContent=clock.format(new Date())}
-updateTime();setInterval(updateTime,10000);
+updateTime();setInterval(updateTime,15000);
+const palette=$('#palette'),query=$('#query'),reply=$('#reply'),opts=all('#options>*');
+const search=()=>{
+ const q=query.value.trim().toLowerCase();
+ reply.textContent='';
+ opts.forEach(el=>el.hidden=!el.textContent.toLowerCase().includes(q));
+ if(opts.every(el=>el.hidden))reply.textContent='No matches. Try projects or whoami.';
+};
+function openPalette(){
+ if(palette.open)return palette.close();
+ query.value='';search();palette.showModal();query.focus();
+ reply.textContent='Type a command or search for a project.';
+}
+$('#search').onclick=$('.terminal').onclick=openPalette;
+$('.close').onclick=()=>palette.close();
+palette.onclick=e=>{if(e.target===palette||e.target.closest('a'))palette.close()};
+query.oninput=search;
+opts.forEach(el=>{
+ if(!el.dataset.cmd)return;
+ el.onclick=()=>{
+  const cmd=el.dataset.cmd;
+  if(cmd==='whoami'||cmd==='theme'){
+   if(cmd==='theme')theme();
+   reply.textContent=cmd==='whoami'?'Thac · Software developer in Singapore. Co-founder of DoubleG Studio. Available for full-time roles.':'Theme switched.';
+   query.select();return;
+  }
+  palette.close();location.href='/#'+(cmd==='projects'?'work':cmd);
+ };
+});
+document.addEventListener('keydown',e=>{
+ if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openPalette()}
+ if(e.key==='Escape')toggle(false);
+ if(!palette.open)return;
+ const choices=opts.filter(el=>!el.hidden);
+ if(e.key==='Enter'&&e.target===query){e.preventDefault();choices[0]?.click()}
+ if(['ArrowDown','ArrowUp'].includes(e.key)){
+  e.preventDefault();
+  const list=[query,...choices], i=list.indexOf(document.activeElement);
+  list[(i+list.length+(e.key==='ArrowUp'?-1:1))%list.length].focus();
+ }
+});
+if(!reduce.matches){
+ const observe=new IntersectionObserver(entries=>entries.forEach(e=>{
+  if(e.isIntersecting){e.target.classList.add('enter');observe.unobserve(e.target)}
+ }),{threshold:0.04});
+ all('.section,.demo').forEach(x=>observe.observe(x));
+ if(matchMedia('(pointer:fine)').matches)all('.btn,.card').forEach(el=>{
+  el.onpointermove=e=>{
+   const box=el.getBoundingClientRect(),x=(e.clientX-box.left)/box.width-.5,y=(e.clientY-box.top)/box.height-.5;
+   const photo=el.querySelector('.cover');
+   if(photo)photo.style.transform='perspective(850px) rotateY('+x*9+'deg) rotateX('+(-y*9)+'deg)';
+   else el.style.translate=x*7+'px '+y*7+'px';
+  };
+  el.onpointerleave=()=>{el.style.translate='';const photo=el.querySelector('.cover');if(photo)photo.style.transform=''};
+ });
+}
+if(!$('#work'))return;
+const filters=all('.filters button');
+filters.forEach(btn=>btn.onclick=()=>{
+ filters.forEach(b=>b.setAttribute('aria-pressed',b===btn));
+ all('[data-type]').forEach(a=>a.hidden=btn.textContent!=='All'&&btn.textContent!==a.dataset.type);
+ $('#projects').hidden=!$('.card:not([hidden])');
+});
+const groups=[
+ ['TypeScript','Typed match state, live subscriptions and draft phases in React.',2],
+ ['JavaScript','Canvas geometry, keyboard commands and progressive UI in this portfolio.',9],
+ ['Python','Batch processing with Whisper, Tkinter and FFmpeg on Windows.',1],
+ ['Lua & Luau','Server-side round rules, client prompts and tests independent of Studio.',4],
+ ['SQL','PostgreSQL migrations and persistent tournament data with Supabase.',2],
+ ['React','Account linking, protected dashboard routes and guest play.',0],
+ ['HTML & CSS','Semantic pages, responsive grids, theme variables and reduced-motion support.',9],
+ ['Tailwind CSS','Utility classes for responsive spacing and layouts in web projects. See my web work.',2],
+ ['Node.js','Server-side form validation and transactional mail in Netlify Functions.',9],
+ ['AI tools','I use ChatGPT and Codex to draft code, compare designs and troubleshoot. I use local models through Ollama for desktop experiments.',7],
+ ['Deployment','GitHub for version control, Netlify for web deployment, Railway for bot services and Cloudflare for DNS.',3],
+ ['Rojo','Syncing Roblox projects from source control while keeping server and client modules separate.',4]
+];
+const projectLinks=all('#options a[href^="/projects/"]').slice(1);
+groups.forEach(([name,desc,i],n)=>{
+ const b=document.createElement('button');b.textContent=name;b.setAttribute('aria-pressed','false');
+ $('#technologies').append(b);
+ b.onclick=()=>{
+  all('#technologies button').forEach(el=>el.setAttribute('aria-pressed',el===b));
+  const p=projectLinks[i];
+  $('#evidence').innerHTML='<div class="mono">In practice</div><h3>'+name+'</h3><p>'+desc+'</p><a href="'+p.pathname+'">'+p.textContent+' ↗</a>';
+ };
+ if(n===0)b.click();
+});
+const projects=['portfolio','DoubleG-Website','Whisper-Project','AI-Game-Studio','You-Asked-For-This'];
+async function activity(){
+ const el=$('#activity');
+ el.innerHTML=projects.map(name=>'<a target="_blank" rel="noopener" href="https://github.com/ThacG/'+name+'">'+name+' ↗</a>').join('');
+ try{
+  const res=await fetch('/api/activity');
+  if(!res.ok)return;
+  const recent=(await res.json()).filter(e=>projects.includes(e.name)&&/^[a-f0-9]{40}$/.test(e.sha));
+  const date=new Intl.DateTimeFormat('en-SG',{day:'numeric',month:'short',year:'numeric'});
+  if(recent.length)el.innerHTML=recent.map(e=>'<a href="https://github.com/ThacG/'+e.name+'/commit/'+e.sha+'"><b>'+e.name+'</b><span>'+e.sha.slice(0,7)+'</span><small>'+date.format(new Date(e.date))+' ↗</small></a>').join('');
+ }catch{}
+}
+const lazy=new IntersectionObserver(entries=>{if(entries[0].isIntersecting){activity();lazy.disconnect()}},{rootMargin:'500px'});
+lazy.observe($('#activity'));
+$('#copy').onclick=async()=>{
+ try{await navigator.clipboard.writeText('hello@thac.fyi');$('#copy').textContent='Copied ✓'}
+ catch{$('#copy').textContent='Select email';const r=document.createRange();r.selectNodeContents($('.email'));window.getSelection().removeAllRanges();window.getSelection().addRange(r)}
+ setTimeout(()=>$('#copy').textContent='Copy email',1700);
+};
+const form=$('#enquiry'),feedback=form.querySelector('output'),submit=form.querySelector('button');
+let widget,ready=false;
+function loadCheck(){
+ if(ready||location.hostname!=='thac.fyi')return;
+ ready=true;
+ const script=document.createElement('script');script.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+ const fail=()=>feedback.textContent='The spam check could not load. Email hello@thac.fyi directly.';
+ script.onerror=fail;
+ script.onload=()=>{widget=turnstile.render('#security',{sitekey:'0x4AAAAAAHD9_7V0z5WZJaRh',action:'contact',size:'flexible',theme:'auto',callback:()=>feedback.textContent='','error-callback':fail})};
+ document.head.append(script);
+}
+form.addEventListener('focusin',loadCheck);
+form.onsubmit=async e=>{
+ e.preventDefault();loadCheck();
+ if(location.hostname!=='thac.fyi'){feedback.textContent='Email delivery runs on thac.fyi. Use the email link here.';return}
+ const token=widget!==undefined&&turnstile.getResponse(widget);
+ if(!token){feedback.textContent='Finish the spam check, then press Send again.';return}
+ const values=Object.fromEntries(new FormData(form));
+ submit.disabled=true;feedback.textContent='Sending…';
+ try{
+  const res=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...values,receipt:values.receipt==='on',token})});
+  if(!res.ok||!(await res.json()).success)throw Error();
+  form.reset();feedback.textContent='Thanks. Your message was submitted.';
+ }catch{feedback.textContent='Delivery could not be confirmed. Please email hello@thac.fyi directly.'}
+ finally{submit.disabled=false;turnstile.reset(widget)}
+};
+})();
