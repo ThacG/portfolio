@@ -33,15 +33,18 @@ function vertex(t,v,k) {
   const u=.86*cos(v), w=.86*sin(v);
   return [x-b*u/h-a*c*w/(h*l),y+a*u/h-b*c*w/(h*l),z+w*h/l];
 }
-const surfaces=[0,1,2,3,4].map(k=>Array.from({length:count},(_,i)=>
-  vertex(Math.floor(i/cols)*tau/rows,i%cols*tau/cols,k)));
-const points=surfaces[0].map(p=>p.slice());
+const surfaces=[];
+function surface(k){
+  return surfaces[k]??=Array.from({length:count},(_,i)=>
+    vertex(Math.floor(i/cols)*tau/rows,i%cols*tau/cols,k));
+}
+const points=surface(0).map(p=>p.slice());
 const dust=Array.from({length:470},()=>[Math.random(),Math.random(),Math.random()]);
 let yaw=-.25, pitch=.36, rotation=-.51, current=0, paused=reduced.matches;
 let drag, visible=false, frame=0, previous=0, blending=0;
 const X=new Float32Array(count),Y=new Float32Array(count),Z=new Float32Array(count);
+let width=0,height=0,step=1,scrollTimer=0;
 function draw(){
-  const width=canvas.clientWidth, height=canvas.clientHeight;
   const scale=Math.min(width*.12,height*.107);
   ctx.clearRect(0,0,width,height);
   ctx.fillStyle='#a0ffdf';
@@ -68,14 +71,17 @@ function draw(){
   ctx.globalAlpha=1;
   // Batch longitudinal and transverse wires by depth.
   const paths=Array.from({length:16},()=>new Path2D());
-  for(let i=0;i<count;i++){
+  for(let row=0;row<rows;row+=step){
+   for(let i=row*cols;i<(row+1)*cols;i++){
     const k=Math.min(7,Math.max(0,Math.floor(Z[i]*1.35+4)));
-    const next=(i+cols)%count;
+    // Sample every other ring on compact screens.
+    const next=(i+step*cols)%count;
     paths[k].moveTo(X[i],Y[i]); paths[k].lineTo(X[next],Y[next]);
-    if(Math.floor(i/cols)%2===0){
+    if(row%(2*step)===0){
       const j=i%cols===cols-1?i-cols+1:i+1;
       paths[k+8].moveTo(X[i],Y[i]); paths[k+8].lineTo(X[j],Y[j]);
     }
+   }
   }
   paths.forEach((path,i)=>{
     const t=(i%8)/7;
@@ -84,7 +90,7 @@ function draw(){
     ctx.stroke(path);
   });
   ctx.fillStyle=light?'#087c65':'#acfde8';
-  for(let i=0;i<count;i+=7){
+  for(let i=0;i<count;i+=7*step){
     const d=.95+.17*Z[i];
     ctx.globalAlpha=Math.min(1,d*d*.48);
     ctx.fillRect(X[i],Y[i],d,d);
@@ -92,22 +98,47 @@ function draw(){
   ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
 }
 function schedule(){
-  if(!frame && visible && !document.hidden)frame=requestAnimationFrame(tick);
+  if(!frame && !scrollTimer && visible && width && height && !document.hidden)frame=requestAnimationFrame(tick);
 }
 function tick(now){
   frame=0;
-  if(!visible || document.hidden)return;
+  if(!visible || document.hidden || scrollTimer)return;
+  // Limit idle rotation independently of the display refresh rate.
+  if(!paused && !drag && !blending && now-previous<1000/30-1){
+    schedule();return;
+  }
   if(!paused && !drag)yaw+=Math.min(50,now-previous)*.00019;
   previous=now;
   draw();
   if((!paused && !drag)||blending)schedule();
 }
-new ResizeObserver(()=>{
-  const d=Math.min(devicePixelRatio,2);
-  canvas.width=canvas.clientWidth*d;canvas.height=canvas.clientHeight*d;
-  ctx.setTransform(d,0,0,d,0,0);schedule();
+new ResizeObserver(([entry])=>{
+  ({width,height}=entry.contentRect);
+  if(!width||!height)return;
+  step=width<500?2:1;
+  const d=Math.min(devicePixelRatio,1.5);
+  canvas.width=Math.round(width*d);canvas.height=Math.round(height*d);
+  ctx.setTransform(canvas.width/width,0,0,canvas.height/height,0,0);
+  draw();schedule();
 }).observe(canvas);
-new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;schedule()}).observe(canvas);
+function stop(){
+  if(frame)cancelAnimationFrame(frame);
+  frame=0;
+}
+function resume(){
+  scrollTimer=0;
+  schedule();
+}
+window.addEventListener('scroll',()=>{
+  if(!scrollTimer && (!visible || (paused && !blending && !frame)))return;
+  stop();
+  clearTimeout(scrollTimer);
+  scrollTimer=setTimeout(resume,160);
+},{passive:true});
+new IntersectionObserver(([entry])=>{
+  visible=entry.isIntersecting;
+  if(visible)schedule();else stop();
+}).observe(canvas);
 document.addEventListener('visibilitychange',schedule);
 canvas.onpointerdown=e=>{
   canvas.setPointerCapture(e.pointerId);
@@ -133,7 +164,8 @@ function sync(){
 motion.onclick=()=>{paused=!paused;sync()};
 reduced.onchange=()=>{paused=reduced.matches;sync()};
 document.querySelector('#change').onclick=()=>{
-  current=(current+1)%surfaces.length;
+  current=(current+1)%5;
+  surface(current);
   document.querySelector('#form').textContent=['Knot','Bloom','Wave','Orbit','Shell'][current];
   blending=reduced.matches?1:32;schedule();
 };

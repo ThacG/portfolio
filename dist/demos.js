@@ -11,22 +11,26 @@ if(['chickens','ricochet'].includes(slug)){
  box.append($('.flow'),$('#explain'));$('#flow').hidden=true;
 }
 if(slug==='doubleg'){
- box.innerHTML=buttons(['Desktop','Phone','Live preview'])+'<div class="frame"></div><p>Public homepage capture. Switch to the live site to explore it.</p><a class="external" href="https://doubleg.cc" target="_blank" rel="noopener">Open in a new tab ↗</a>';
- const frame=id('.frame');
+ const screens=[
+  ['Homepage','studio-v2.jpg','/','The studio homepage brings the game trailer, arcade and community into one place.'],
+  ['Contract Lab','arcade.jpg','/lab','Choose a task, target, location, threat and twist to build a playable contract.'],
+  ['AI Crew','teamshot.jpg','/crew','Explore seven Discord assistants, hear their voices and see which commands each one handles.']
+ ];
+ box.innerHTML=buttons(screens.map(s=>s[0]))+'<div class="frame"><img width="1348" height="926" decoding="async"></div><p aria-live="polite"></p><a class="external" target="_blank" rel="noopener"></a>';
+ const choices=box.querySelectorAll('button');
  // example doubleg
- function preview(mode){
-  frame.classList.toggle('phone',mode===1);
-  frame.innerHTML=mode===0
-   ? '<img src="/media/studio-v2.jpg" alt="DoubleG Studio homepage">'
-   : '<iframe title="Live DoubleG studio website" src="https://doubleg.cc" loading="lazy" sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer"></iframe>';
+ function preview(index){
+  const [title,image,path,summary]=screens[index];
+  id('img').src='/media/'+image;
+  id('img').alt='DoubleG Studio — '+title;
+  id('p').textContent=summary;
+  id('a').href='https://doubleg.cc'+path;
+  id('a').textContent='Open '+title+' ↗';
+  choices.forEach((b,i)=>b.setAttribute('aria-pressed',i===index));
  }
  // end
- const choices=box.querySelectorAll('button');
- choices.forEach((b,i)=>b.onclick=()=>{
-  preview(i);choices.forEach(x=>x.setAttribute('aria-pressed',b===x));
-  id('p').textContent=i?'Interactive preview. For account features, open the full website.':'Public homepage capture. Switch to the live site to explore it.';
- });
- choices[0].click();
+ choices.forEach((b,i)=>b.onclick=()=>preview(i));
+ preview(0);
 }
 if(slug==='whisper'||slug==='yuki'){
  const isWhisper=slug==='whisper';

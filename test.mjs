@@ -49,3 +49,51 @@ test('Only selected GitHub metadata can appear in activity',async t=>{
  assert.equal(items.length,5);
  assert.deepEqual(Object.keys(items[0]),['name','sha','date']);
 });
+import {runInNewContext} from 'node:vm';
+
+test('Wireframe parks during scrolling, resumes once and respects pause and visibility',()=>{
+ const listeners={},elements={'#motion':{setAttribute(){}},'#form':{},'#change':{}};
+ let resize,intersect,draws=0,segments=0,next=0;
+ const frames=new Map(),timeouts=new Map();
+ const ctx={setTransform(){},clearRect(){draws++;segments=0},fillRect(){},stroke(){}};
+ const canvas=elements['#shape']={getContext:()=>ctx};
+ const window={addEventListener:(name,fn)=>listeners[name]=fn};
+ runInNewContext(readFileSync('dist/sculpture.js','utf8'),{
+  document:{...window,querySelector:s=>elements[s],documentElement:{dataset:{}}},
+  window,devicePixelRatio:3,matchMedia:()=>({matches:false}),
+  Path2D:class{moveTo(){} lineTo(){segments++}},
+  ResizeObserver:class{constructor(fn){resize=fn} observe(){}},
+  IntersectionObserver:class{constructor(fn){intersect=fn} observe(){}},
+  requestAnimationFrame:cb=>{frames.set(++next,cb);return next},
+  cancelAnimationFrame:id=>frames.delete(id),
+  setTimeout:cb=>{timeouts.set(++next,cb);return next},
+  clearTimeout:id=>timeouts.delete(id)
+ });
+ function flush(queue,t){
+  const current=[...queue.values()];queue.clear();
+  for(const fn of current)fn(t);
+ }
+ resize([{contentRect:{width:390,height:350}}]);
+ intersect([{isIntersecting:true}]);
+ flush(frames,100);
+ assert.equal(canvas.width,585);
+ assert.equal(segments,10560);
+ const before=draws;
+ for(let i=1;i<=120;i++){listeners.scroll();flush(frames,100+i*1000/120)}
+ assert.equal(draws,before);
+ assert.equal(timeouts.size,1);
+ flush(timeouts);flush(frames,1300);
+ assert.equal(draws,before+1);
+ elements['#motion'].onclick();
+ flush(frames,1400);
+ assert.equal(frames.size,0);
+ elements['#motion'].onclick();
+ resize([{contentRect:{width:700,height:550}}]);
+ assert.equal(segments,21120);
+ for(const label of ['Bloom','Wave','Orbit','Shell','Knot']){
+  elements['#change'].onclick();flush(frames,1500);
+  assert.equal(elements['#form'].textContent,label);
+ }
+ intersect([{isIntersecting:false}]);
+ assert.equal(frames.size,0);
+});

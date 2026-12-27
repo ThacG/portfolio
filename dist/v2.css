@@ -16,7 +16,7 @@ kbd{border:1px solid var(--line);font:11px monospace;border-radius:5px;padding:3
 [data-theme=light] .grid{background:radial-gradient(ellipse,#80ead540,transparent 67%)}
 [data-theme=light] .status i{box-shadow:0 0 0 5px #0a865018}
 .behind{position:absolute;bottom:7%;left:0;letter-spacing:1px;font-size:10px}
-.art{pointer-events:none}.art button,.art canvas{pointer-events:auto}
+.art{pointer-events:none;contain:layout paint}.art button,.art canvas{pointer-events:auto}
 .card{display:flex;min-width:0}
 .cover{transition:transform .28s ease;background:var(--panel2);border:1px solid var(--line)}
 .cover img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .6s}
@@ -75,9 +75,8 @@ footer .terminal{margin-left:auto}footer a:first-of-type{margin-left:0}
 .demo h2{font-size:clamp(30px,3.2vw,42px);margin:12px 0 26px}
 .demo p{margin:14px 0;font-size:15px}
 .demo .btn{margin-top:18px}
-.demo img,.frame iframe{display:block;width:100%;border-radius:10px;border:1px solid var(--line)}
-.frame{margin:22px auto 0}.frame iframe{height:540px;background:white}
-.phone{max-width:380px}
+.demo img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
+.frame{margin:22px auto 0}
 .chat{margin:20px 0;font-size:19px}.chat b{color:var(--mint);font-weight:500}
 hr{border:0;border-top:1px solid var(--line);margin:14px 0}
 #flow .flow,.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin:28px 0}
@@ -97,7 +96,6 @@ audio,progress{width:100%;accent-color:var(--mint)}
 input[type=range]{accent-color:var(--mint)}
 @media(prefers-reduced-motion:no-preference){
  @view-transition{navigation:auto}
- .enter{animation:arrive .6s ease both}
  .brand img{animation:mark .65s ease both}
  h1{animation:arrive .62s ease both}
  .intro h2,.intro p{animation:arrive .64s .09s ease both}
